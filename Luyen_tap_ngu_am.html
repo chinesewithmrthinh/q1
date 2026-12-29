@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="chung/icon.png"><title>Luyện tập ngữ âm – Chinese with Mr.Thinh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Andika:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cam-nen: #F6F0E3;
+    --cam-nen2: #EFE4CC;
+    --cam-vien: #e6d8b8;
+    --cam-dam: #c4520c;
+    --cam-chu: #9c3f08;
+    --xanh-duong: #2f8f9d;
+    --xanh-duong-toi: #0b2a6b;
+    --xanh-la: #2f8f9d;
+    --do: #B5533C;
+    --muc: #3E3120;
+    --muc-nhat: #8C7A5E;
+    --trang: #FFFFFF;
+    --vang: #D9A15E;
+  }
+
+  * { box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 8% 10%, rgba(217,161,94,0.16), transparent 42%),
+      radial-gradient(circle at 95% 15%, rgba(94,147,168,0.14), transparent 48%),
+      linear-gradient(180deg, var(--cam-nen) 0%, var(--cam-nen2) 100%);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--muc);
+    padding: 0 0 60px 0;
+    min-height: 100vh;
+  }
+
+  .wrap{ max-width: 880px; margin: 0 auto; padding: 28px 18px 0; }
+
+  /* ===== Nút trở về trang chủ ===== */
+  .home-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:#fff; border:1.5px solid var(--cam-vien); color:var(--cam-chu);
+    font-family:'Be Vietnam Pro', sans-serif; font-weight:700; font-size:13.5px;
+    padding:9px 16px; border-radius:999px; text-decoration:none;
+    box-shadow: 0 3px 10px -4px rgba(156,90,46,0.25);
+    margin-bottom:14px; cursor:pointer; transition: transform .12s ease, background .15s ease;
+  }
+  .home-btn:hover{ background: var(--cam-nen); transform: translateX(-2px); }
+  .home-btn svg{ width:16px; height:16px; flex-shrink:0; }
+
+  /* ===== HEADER — nền tranh thủy mặc, khung như bức họa cổ ===== */
+  .header{
+    position:relative;
+    border-radius: 22px;
+    padding: 30px 30px 26px 132px;
+    color: var(--muc);
+    overflow: hidden;
+    background-image:
+      linear-gradient(120deg, rgba(246,240,227,0.92) 0%, rgba(246,240,227,0.58) 40%, rgba(246,240,227,0.32) 100%),
+      none;
+    background-size: cover;
+    background-position: center 38%;
+    border: 1.5px solid var(--cam-vien);
+    box-shadow: 0 14px 0 -4px rgba(156,90,46,0.10), 0 20px 40px -14px rgba(62,49,32,0.28);
+  }
+  .badge{
+    position:absolute; left:22px; top:50%;
+    transform: translateY(-50%);
+    width:92px; height:92px;
+    border-radius:50%;
+    background: #fff;
+    border: 3px solid #fff;
+    box-shadow: 0 6px 16px rgba(62,49,32,0.22);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    z-index:2;
+  }
+  .badge img{ width:82%; height:82%; object-fit:contain; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background: rgba(255,255,255,0.55);
+    border:1px solid var(--cam-vien);
+    color: var(--cam-chu);
+    padding: 4px 12px; border-radius:999px;
+    font-size:12.5px; font-weight:700; letter-spacing:.06em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .header h1{
+    margin:0 0 4px 0;
+    font-family:"Be Vietnam Pro","PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;
+    font-weight:700;
+    font-size: clamp(22px, 4vw, 30px);
+    line-height:1.25;
+    color: var(--muc);
+    text-shadow: 0 1px 12px rgba(255,255,255,0.6);
+  }
+  .header .cn{ font-size:1.05em; }
+  .header .py{  font-size:0.55em;  margin-left:6px; font-family:"Andika","Nunito","Segoe UI","Helvetica Neue",Arial,sans-serif; font-weight:400; color:#c4520c; }
+  .header p.sub{
+    margin: 6px 0 0 0;
+    font-size:14.5px;
+    color: var(--muc-nhat);
+  }
+  .header .teacher-tag{
+    margin-top:14px;
+    display:inline-flex; align-items:center; gap:8px;
+    background: var(--cam-dam);
+    color:#fff; font-weight:700; font-size:13.5px;
+    padding:7px 14px 7px 10px; border-radius:999px;
+    box-shadow: 0 3px 10px rgba(156,90,46,0.25);
+  }
+  .teacher-tag .dot{ width:7px;height:7px;border-radius:50%; background:#fff; }
+
+  @media (max-width:600px){
+    .header{ padding: 100px 20px 22px 20px; text-align:center; }
+    .badge{ left:50%; top:18px; transform:translateX(-50%); }
+  }
+
+  /* ===== Card khối chung ===== */
+  .card{
+    background:#fff; border:1.5px solid var(--cam-vien);
+    border-radius:18px; padding:22px 24px;
+    box-shadow: 0 4px 14px -6px rgba(156,90,46,0.18);
+    margin: 20px 0;
+  }
+
+  /* ===== Cổng nhập tên ===== */
+  .gate-label{ margin:0 0 12px 0; font-size:14.5px; font-weight:700; color:var(--cam-chu); text-align:center;}
+  .gate-row{ display:flex; gap:10px; max-width:460px; margin:0 auto; flex-wrap:wrap; justify-content:center; }
+  .gate-row input{
+    flex:1; min-width:220px;
+    border:1.6px solid var(--cam-vien); border-radius:10px;
+    padding:11px 14px; font-family:'Be Vietnam Pro',sans-serif; font-size:15px;
+    background: var(--cam-nen); color:var(--muc);
+  }
+  .gate-row input:focus{ outline:2px solid var(--xanh-duong); outline-offset:1px; }
+  .btn-start{
+    background: linear-gradient(135deg, var(--cam-dam), var(--cam-chu));
+    color:#fff; border:none; padding:11px 22px; border-radius:10px;
+    font-size:14.5px; font-weight:800; cursor:pointer; font-family:'Be Vietnam Pro';
+    white-space:nowrap;
+  }
+  .btn-start:hover{ filter:brightness(1.05); }
+  .btn-start:disabled{ opacity:.55; cursor:not-allowed; }
+  .start-gate.hidden{ display:none; }
+  .practice-area{ display:none; }
+  .practice-area.show{ display:block; }
+
+  /* ===== Khu vực điều khiển rút thẻ ===== */
+  .draw-panel{ text-align:center; }
+  .draw-panel .hint{ font-size:13.5px; color:var(--muc-nhat); margin-bottom:16px; }
+  .btn-draw{
+    background: linear-gradient(135deg, var(--cam-dam), var(--cam-chu));
+    color:#fff; border:none; padding:16px 40px; border-radius:14px;
+    font-size:17px; font-weight:800; cursor:pointer; font-family:'Be Vietnam Pro';
+    box-shadow: 0 8px 20px -6px rgba(156,90,46,0.45);
+    transition: transform .15s ease, filter .15s ease;
+  }
+  .btn-draw:hover{ transform: translateY(-2px); filter:brightness(1.05); }
+  .btn-draw:active{ transform: translateY(0); }
+  .btn-draw .dice{ margin-right:8px; }
+
+  .counter{
+    margin-top:14px; font-size:12.5px; color:var(--muc-nhat); font-weight:600;
+  }
+  .counter b{ color:var(--cam-chu); }
+
+  /* ===== Kết quả rút thẻ ===== */
+  .result-section{ display:none; }
+  .result-section.show{ display:block; }
+
+  .section-title{
+    display:flex; align-items:center; gap:8px;
+    font-family:"Be Vietnam Pro","PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif; font-weight:700; font-size:16px;
+    color: var(--cam-chu); margin: 22px 0 12px 0;
+  }
+  .section-title .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:24px; height:24px; border-radius:50%;
+    background: var(--cam-dam); color:#fff; font-size:12px; font-weight:800;
+  }
+  .section-title:first-child{ margin-top:4px; }
+
+  .cards-grid{
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap:12px;
+  }
+  .cards-grid.compound{ grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+  .py-card{
+    background: var(--cam-nen);
+    border:1.6px solid var(--cam-vien); border-radius:14px;
+    padding:16px 12px 12px;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    text-align:center;
+    transition: all .15s ease;
+  }
+  .py-card:hover{ border-color:var(--cam-dam); box-shadow: 0 4px 12px -4px rgba(156,90,46,0.25); }
+  .py-card .py-text{
+      font-size:23px;
+     letter-spacing:.01em; font-family:"Andika","Nunito","Segoe UI","Helvetica Neue",Arial,sans-serif; font-weight:400; color:#c4520c; }
+  .py-card .py-index{
+    font-size:10.5px; font-weight:700; color: var(--muc-nhat);
+    text-transform:uppercase; letter-spacing:.05em;
+  }
+
+  .sentence-card{
+    background: #fff;
+    border:1.6px solid var(--xanh-duong); border-radius:16px;
+    padding:20px 22px;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    text-align:center;
+    box-shadow: 0 4px 14px -6px rgba(62,100,122,0.18);
+  }
+  .sentence-card .py-text{
+      font-size:26.5px;
+     line-height:1.5; font-family:"Andika","Nunito","Segoe UI","Helvetica Neue",Arial,sans-serif; font-weight:400; color:#c4520c; }
+
+  .speak-btn{
+    border:none; border-radius:50%; width:38px; height:38px;
+    background: var(--cam-dam); color:#fff; font-size:16px;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 3px 8px rgba(156,90,46,0.3);
+    transition: transform .12s ease, background .12s ease;
+    flex-shrink:0;
+  }
+  .speak-btn:hover{ transform: scale(1.08); background: var(--cam-chu); }
+  .speak-btn:active{ transform: scale(0.95); }
+  .speak-btn.speaking{ animation: pulse 0.6s ease infinite; background: var(--xanh-duong); }
+  @keyframes pulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.15);} }
+  .speak-btn.big{ width:46px; height:46px; font-size:19px; }
+
+  .again-row{ text-align:center; margin-top:26px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .btn-again{
+    background:#fff; border:1.8px solid var(--cam-dam); color:var(--cam-chu);
+    padding:13px 30px; border-radius:12px;
+    font-size:15px; font-weight:800; cursor:pointer; font-family:'Be Vietnam Pro';
+    transition: all .15s ease;
+  }
+  .btn-again:hover{ background: var(--cam-nen); transform: translateY(-2px); }
+
+  .tts-warning{
+    display:none;
+    background:#FFF6E9; border:1.5px solid var(--vang); color:var(--cam-chu);
+    border-radius:12px; padding:12px 16px; font-size:12.5px; margin-bottom:16px;
+    text-align:center;
+    margin-top:20px;
+  }
+  .tts-warning.show{ display:block; }
+
+  .sync-status{ text-align:center; font-size:11.5px; color:var(--muc-nhat); margin-top:18px; }
+
+  .footer-note{
+    text-align:center; font-size:12px; color:var(--muc-nhat); margin-top:34px;
+  }
+  .footer-note b{ color:var(--cam-chu); }
+
+  @media (max-width:600px){
+    .card{ padding:18px 16px; }
+    .sentence-card .py-text{ font-size:23px; font-family:"Andika","Nunito","Segoe UI","Helvetica Neue",Arial,sans-serif; font-weight:400; color:#c4520c; }
+    .btn-draw{ width:100%; }
+  }
+/* ===== GIAO DIỆN MỚI: đồng bộ với file bài học phiên âm ===== */
+:root{--cam-dam:#c4520c;--cam-chu:#9c3f08;--cam-vien:#e6d8b8;--cam-nen:#fffdf6;--cam-nen2:#f8efdc;--xanh-duong:#0b2a6b;--xanh-duong-toi:#071d4d;--muc:#2f344d;--muc-nhat:#565c76;--vang:#c4520c;--bg:url(chung/nen.webp)}
+body{background:#e9f4f4;font-family:"Be Vietnam Pro","PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;color:#2f344d;padding-bottom:40px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg) center/cover no-repeat}
+.wrap{max-width:880px;padding:16px 12px 0}
+.banner{display:flex;align-items:center;gap:14px;background:rgba(255,253,246,.88);border:1px solid rgba(11,42,107,.28);border-radius:18px;padding:10px 18px;margin-bottom:12px;box-shadow:0 2px 10px rgba(11,42,107,.08)}
+.banner img{width:66px;height:66px;flex:none;object-fit:contain}
+.banner .b1{font:700 21px/1.3 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0b2a6b}
+.banner .b2{font:600 15px/1.4 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#c4520c;margin-top:2px}
+.banner .pybtn{margin-left:auto;flex:none;font:600 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;background:#0b2a6b;color:#fff;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;box-shadow:0 2px 6px rgba(11,42,107,.35)}
+.banner .pybtn.off{background:#8a8078}
+body.nopy .py-line,body.nopy .py-mini,body.nopy .chip-py,body.nopy .tr-item .src .py,body.nopy .titlebox rt{visibility:hidden}
+@media(max-width:620px){.banner .pybtn{font-size:13px;padding:8px 11px}}
+@media print{.banner .pybtn{display:none}}
+.titlebox{background:rgba(255,255,255,.84);border-radius:18px;padding:10px 20px 14px;margin-bottom:14px;text-align:center;box-shadow:0 3px 16px rgba(11,42,107,.1)}
+.titlebox h1{margin:0;font:700 34px/1.7 "PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;color:#0b2a6b}
+.titlebox h1 rt{font:400 .5em "Andika","Nunito","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#c4520c}
+.titlebox .sub{font:600 16px "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#c4520c}
+.start-gate,.section{background:rgba(255,255,255,.86);border:0;border-radius:18px;box-shadow:0 3px 16px rgba(11,42,107,.1)}
+.start-gate{margin:0 0 16px}
+.gate-label{color:#0b2a6b;font-size:15.5px}
+.gate-row input{background:#fff;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.btn-start,.btn-submit{background:#0b2a6b;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 8px rgba(11,42,107,.35)}
+.section{margin-bottom:16px}
+.section-head{background:none;color:#0b2a6b;border-bottom:1.5px solid #e6d8b8;padding:14px 22px 10px}
+.section-head .num{background:#0b2a6b;color:#fff;border-radius:50%}
+.section-head h2{font-size:19px;color:#0b2a6b}
+.section-head .skill{background:#f8efdc;color:#7a3a0a}
+.instruction{font-size:14px;line-height:1.5;color:#173a40;background:rgba(238,244,234,.92);border-left:4px solid #2f8f9d;border-radius:0 10px 10px 0}
+.q,.builder,.tr-item{background:#fffdf6;border-color:#e6d8b8}
+.cn,.opt,.chip,.dropzone .chip-placed,.tr-answer b{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-weight:400}
+.q .q-num{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;color:#c4520c}
+.q .q-text{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-size:25px;line-height:1.6}
+.q .q-text .cn{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-weight:400}
+.q .q-text .py-line{font-family:"Andika","Nunito","Segoe UI","Helvetica Neue",Arial,sans-serif;font-style:normal;font-size:15.5px;color:#c4520c;margin-top:0}
+.opt{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-weight:400;font-size:25px;line-height:1.25;padding:6px 16px 7px;border-color:#e6d8b8}
+.opt .py-mini,.chip-py{font-family:"Andika","Nunito","Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:14px;color:#c4520c}
+.chip-placed .chip-py{color:#c4520c;opacity:1}
+.opt:hover,.chip:hover{border-color:#c4520c;background:#f8efdc}
+.opt.selected{border-color:#0b2a6b;background:#e9f3f6}
+.chip,.dropzone .chip-placed{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-weight:400;font-size:25px;line-height:1.25;padding:5px 14px 6px}
+.dropzone{background:#fffdf7;border-color:#e6d8b8}
+.dropzone.empty::before{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.builder .vi-hint{font-style:normal;font-size:15px;color:#2f344d}
+.btn-mini.reset{background:#f8efdc}
+.play-btn{background:#c4520c;box-shadow:0 2px 8px rgba(11,42,107,.3);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.play-btn.playing{background:#0b2a6b}
+.tr-item .src{font-size:17px}
+.tr-item .src.cn{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-weight:400;font-size:27px;line-height:1.4}
+.tr-item .src .py{font-family:"Andika","Nunito","Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:15.5px;color:#c4520c}
+.tr-item textarea{font-family:"Be Vietnam Pro","PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-size:16px}
+.tr-answer b{font-size:1.4em;font-weight:400}
+.result-panel{background:#0b2a6b;box-shadow:0 6px 20px rgba(11,42,107,.35)}
+.result-panel .score{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+footer{margin:18px auto 0;width:fit-content;max-width:100%;font:600 15px "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0b2a6b;background:rgba(255,253,246,.85);border-radius:999px;padding:8px 16px}
+@media(max-width:620px){.wrap{padding:10px 8px 0}.banner{padding:8px 12px;gap:10px}.banner img{width:52px;height:52px}.banner .b1{font-size:17px}.banner .b2{font-size:13px}.titlebox h1{font-size:28px}.section-body{padding:14px 12px 18px}.q .q-text,.opt,.chip,.dropzone .chip-placed{font-size:22px}}
+@media print{body::before{display:none}body{background:#fff}.start-gate,.section,.titlebox,.banner{box-shadow:none;background:none}.play-btn,.btn-submit,.btn-mini{display:none}.q,.builder,.tr-item{break-inside:avoid}}
+.wrap{max-width:880px}
+
+/* ===== GIAO DIỆN MỚI — phần riêng của file này ===== */
+.titlebox h1.vn{font:700 30px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0b2a6b}
+.titlebox .sub{margin-top:2px}
+.titlebox .sub2{font:500 14.5px "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#565c76;margin-top:4px}
+@media(max-width:620px){.titlebox h1.vn{font-size:24px}}
+
+.card{background:rgba(255,255,255,.86);border:0;border-radius:18px;box-shadow:0 3px 16px rgba(11,42,107,.1);margin:0 0 16px}
+.draw-panel .hint{font-size:15px;color:#173a40}
+.btn-draw{background:#0b2a6b;box-shadow:0 2px 8px rgba(11,42,107,.35);border-radius:999px;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.section-title{font:700 18px "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0b2a6b}
+.section-title .num{background:#0b2a6b;width:28px;height:28px;font-size:14px}
+.cards-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.cards-grid.compound{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.py-card{background:#fffdf6;border-color:#e6d8b8;padding:12px 10px 12px}
+.py-card:hover{border-color:#c4520c}
+.sentence-card{background:#fffdf6;border-color:#e6d8b8;box-shadow:none}
+.py-card .py-index{color:#565c76;font-size:12px}
+/* chữ Hán có pinyin ngay trên đầu */
+.py-card .py-text,.sentence-card .py-text{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-weight:400;color:#2f344d;letter-spacing:0}
+.py-text .cn{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-weight:400;font-size:46px;line-height:2.05;display:block}
+.cards-grid.compound .py-text .cn{font-size:40px}
+.sentence-card .py-text .cn{font-size:36px;line-height:2.2}
+.py-text rt{font-size:.46em!important;padding:0 .12em!important}
+.py-text .py{display:block;font-family:"Andika","Nunito","Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:20px;color:#c4520c}
+body.nopy .py-text .py{visibility:hidden}
+.speak-btn{background:#c4520c}
+.speak-btn:hover{background:#9c3f08}
+.speak-btn.speaking{background:#0b2a6b}
+.counter{font-size:14px;color:#565c76}
+.counter b{color:#c4520c}
+.again-row{margin-top:6px}
+.tts-warning{margin:0 0 14px;font-size:14px}
+.sync-status{display:none}
+@media(max-width:620px){.cards-grid{grid-template-columns:repeat(3,1fr);gap:8px}.cards-grid.compound{grid-template-columns:1fr 1fr 1fr}.py-text .cn{font-size:36px}.cards-grid.compound .py-text .cn{font-size:27px}.sentence-card{padding:14px 10px}.sentence-card .py-text .cn{font-size:27px}.card{padding:16px 12px}}
+
+/* ===== pinyin trên đầu chữ Hán (đoạn văn) ===== */
+ruby{ruby-align:center}
+.passage-box rt,.cloze-box rt,.gy-pair rt,.tr-ans rt{font-family:"Andika","Nunito","Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:.6em;font-weight:400;font-style:normal;color:#c4520c;line-height:1.2;padding:0 .1em;-webkit-user-select:none;user-select:none}
+.gy-rb{line-height:2.25!important}
+.passage-line.gy-inline{display:inline;margin:0}
+.passage-box.gy-flow{line-height:2.25}
+.cloze-box .cn-fixed.gy-rb{line-height:2.6!important}
+.cloze-box .cn-fixed.gy-rb select.blank-select{vertical-align:baseline}
+body.nopy rt{visibility:hidden}
+/* ===== chữ tiếng Việt trong câu hỏi nhỏ hơn chữ Hán ===== */
+.q .q-text,.q .q-text .cn{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17.5px;line-height:1.6}
+.q .q-text .hz{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-size:25px;font-weight:400}
+.opt,.opt .cn{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17.5px;line-height:1.4;padding:8px 16px}
+.opt .hz{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-size:25px;line-height:1.25}
+.q .q-num{font-size:16px}
+@media(max-width:620px){.q .q-text,.q .q-text .cn,.opt,.opt .cn{font-size:16.5px}.q .q-text .hz,.opt .hz{font-size:22px}}
+/* ===== đáp án gợi ý phần dịch ===== */
+.tr-ans-btn{margin-top:8px;font:600 14px "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0b2a6b;background:rgba(255,253,246,.95);border:1.5px solid rgba(11,42,107,.45);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tr-ans-btn:hover{background:#0b2a6b;color:#fff}
+.tr-ans{display:none;margin-top:10px;background:#eef4ea;border-left:4px solid #2f8f9d;border-radius:0 12px 12px 0;padding:10px 14px}
+.tr-ans.show{display:block}
+.tr-ans .lbl{font:700 12px "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#3f6b52;margin-bottom:2px}
+.tr-ans .cn{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Hiragino Sans GB","Heiti SC",sans-serif;font-weight:400;font-size:23px;display:block}
+.tr-ans .py{display:block;font-family:"Andika","Nunito",Arial,sans-serif;font-size:15px;color:#c4520c}
+.tr-ans .vi{font:400 16px/1.7 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2f344d}
+@media(max-width:620px){.tr-ans .cn{font-size:21px}}
+@media print{.tr-ans-btn{display:none}}
+
+/* ===== NÚT QUAY LẠI ===== */
+.navrow{display:flex;margin:0 0 10px}
+.navrow.end{justify-content:center;margin:18px 0 0}
+.backbtn{font:600 15px/1.2 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0b2a6b;background:rgba(255,253,246,.92);border:1.5px solid rgba(11,42,107,.45);border-radius:999px;padding:9px 18px;cursor:pointer;box-shadow:0 2px 8px rgba(11,42,107,.1)}
+.backbtn:hover{background:#0b2a6b;color:#fff}
+.back-note{display:none;font:500 13.5px "Be Vietnam Pro",system-ui,sans-serif;color:#9c3f08;background:rgba(255,253,246,.92);border-radius:10px;padding:6px 12px;margin:0 0 10px}
+.back-note.show{display:block}
+@media(max-width:620px){.backbtn{font-size:14px;padding:8px 15px}}
+@media print{.navrow,.back-note{display:none}}
+</style>
+<style id="gy-fit-css">
+@media(max-width:600px){
+  .banner .b2,.gy-banner .b2{display:none!important}
+  header.banner,div.banner,.gy-banner{flex-wrap:nowrap!important;padding-left:10px!important;padding-right:10px!important;padding-top:8px!important;padding-bottom:8px!important;gap:10px!important;min-height:0!important}
+  header.banner img,div.banner>img,.gy-banner img,.banner a.ve img{width:40px!important;height:40px!important}
+  .banner .b1,.gy-banner .b1{font-size:14.5px;line-height:1.25!important;margin:0!important;white-space:nowrap}
+  .banner>div,.gy-banner>div{min-width:0!important;flex:1 1 auto!important}
+  .banner .pybtn{padding:7px 9px!important;font-size:12px!important;flex:none!important;margin-left:auto}
+  .gy-banner a.gy-lui,.banner a.lui-chu{flex:none!important;margin-left:auto;font-size:0!important;width:34px;height:34px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:50%!important}
+  .gy-banner a.gy-lui::before,.banner a.lui-chu::before{content:'←';font-size:17px;line-height:1;font-weight:700}
+}
+.gy-fit{display:inline-block;max-width:100%;vertical-align:top}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="navrow" id="navTop"><button type="button" class="backbtn" onclick="goBack()">← Quay lại</button></div>
+  <div class="back-note" id="backNote">Bạn hãy đóng thẻ (tab) này để quay lại nhé.</div>
+  <div class="banner"><img src="chung/logo.webp" alt="Logo Chinese with Mr.Thinh"><div><div class="b1">Chinese with Mr.Thinh</div><div class="b2">LUYỆN NÓI TIẾNG TRUNG QUỐC CẤP TỐC - QUYỂN 1</div></div><button type="button" class="pybtn" id="pyBtn">Pinyin: Bật</button></div>
+  <div class="titlebox"><h1 class="vn">Luyện tập ngữ âm</h1><div class="sub">Rút ngẫu nhiên từ và câu — nghe mẫu và luyện đọc theo</div></div>
+
+
+  <!-- ===== Khu vực luyện tập ===== -->
+  <div class="practice-area show" id="practiceArea">
+
+    <div class="tts-warning" id="ttsWarning">⚠️ Trình duyệt của bạn chưa sẵn sàng giọng đọc tiếng Trung. Hãy thử dùng Chrome hoặc đợi vài giây rồi bấm lại nút loa.</div>
+
+    <div class="card draw-panel" id="drawPanel">
+      <p class="hint">Mỗi lần bấm sẽ rút ra 6 từ đơn + 3 từ ghép + 1 câu ngắn. Bấm loa 🔊 để nghe rồi đọc theo; tắt pinyin để tự thử đọc chữ Hán.</p>
+      <button class="btn-draw" id="drawBtn" onclick="drawCards()"><span class="dice">🎲</span>Rút Ngẫu Nhiên</button>
+    </div>
+
+    <div class="result-section" id="resultSection">
+
+      <div class="card">
+        <div class="section-title"><span class="num">1</span> 6 Từ đơn (单字词)</div>
+        <div class="cards-grid" id="singleGrid"></div>
+
+        <div class="section-title"><span class="num">2</span> 3 Từ ghép (双音节词)</div>
+        <div class="cards-grid compound" id="compoundGrid"></div>
+
+        <div class="section-title"><span class="num">3</span> Câu ngắn (短句)</div>
+        <div id="sentenceGrid"></div>
+      </div>
+
+      <div class="again-row">
+        <button class="btn-draw" onclick="drawCards()"><span class="dice">↻</span>Rút Lại Lần Nữa</button>
+        <div class="counter">Đã rút: <b id="drawCount">0</b> lần</div>
+      </div>
+
+    </div>
+
+    <div class="sync-status" id="syncStatus"></div>
+  </div>
+
+  <div class="navrow end" id="navEnd"><button type="button" class="backbtn" onclick="goBack()">← Quay lại</button></div>
+
+  
+
+</div>
+
+<script>
+/* ============================== CẤU HÌNH GOOGLE SHEET ==============================
+   Nếu muốn ghi log số lần luyện tập của học viên lên Google Sheet, dán URL Web App
+   (Google Apps Script đã publish) vào biến bên dưới, và tạo Google Form/Script với
+   các field tương ứng: hoTen, soLanRut, tuDaRut, thoiGian.
+   Để trống "" nếu chưa cần đồng bộ — công cụ vẫn hoạt động luyện tập bình thường. */
+const SHEET_WEBAPP_URL = "";
+
+/* ============================== NGỮ LIỆU ============================== */
+const SINGLE_POOL   = [{"h": "你", "p": "nǐ"}, {"h": "好", "p": "hǎo"}, {"h": "我", "p": "wǒ"}, {"h": "是", "p": "shì"}, {"h": "不", "p": "bù"}, {"h": "了", "p": "le"}, {"h": "也", "p": "yě"}, {"h": "这", "p": "zhè"}, {"h": "那", "p": "nà"}, {"h": "谁", "p": "shéi"}, {"h": "很", "p": "hěn"}, {"h": "太", "p": "tài"}, {"h": "都", "p": "dōu"}, {"h": "就", "p": "jiù"}, {"h": "还", "p": "hái"}, {"h": "才", "p": "cái"}, {"h": "再", "p": "zài"}, {"h": "只", "p": "zhǐ"}, {"h": "从", "p": "cóng"}, {"h": "到", "p": "dào"}, {"h": "有", "p": "yǒu"}, {"h": "没", "p": "méi"}, {"h": "吗", "p": "ma"}, {"h": "呢", "p": "ne"}, {"h": "吧", "p": "ba"}, {"h": "的", "p": "de"}, {"h": "他", "p": "tā"}, {"h": "们", "p": "men"}, {"h": "几", "p": "jǐ"}, {"h": "多", "p": "duō"}, {"h": "少", "p": "shǎo"}, {"h": "大", "p": "dà"}, {"h": "小", "p": "xiǎo"}, {"h": "高", "p": "gāo"}, {"h": "长", "p": "cháng"}, {"h": "短", "p": "duǎn"}, {"h": "快", "p": "kuài"}, {"h": "慢", "p": "màn"}, {"h": "新", "p": "xīn"}, {"h": "强", "p": "qiáng"}, {"h": "年", "p": "nián"}, {"h": "天", "p": "tiān"}, {"h": "月", "p": "yuè"}, {"h": "日", "p": "rì"}, {"h": "山", "p": "shān"}, {"h": "水", "p": "shuǐ"}, {"h": "火", "p": "huǒ"}, {"h": "人", "p": "rén"}, {"h": "手", "p": "shǒu"}, {"h": "走", "p": "zǒu"}, {"h": "坐", "p": "zuò"}, {"h": "看", "p": "kàn"}, {"h": "听", "p": "tīng"}, {"h": "说", "p": "shuō"}, {"h": "写", "p": "xiě"}, {"h": "吃", "p": "chī"}, {"h": "喝", "p": "hē"}, {"h": "睡", "p": "shuì"}, {"h": "爱", "p": "ài"}, {"h": "想", "p": "xiǎng"}, {"h": "知", "p": "zhī"}, {"h": "会", "p": "huì"}, {"h": "能", "p": "néng"}, {"h": "要", "p": "yào"}, {"h": "去", "p": "qù"}, {"h": "来", "p": "lái"}, {"h": "买", "p": "mǎi"}, {"h": "找", "p": "zhǎo"}, {"h": "给", "p": "gěi"}, {"h": "开", "p": "kāi"}, {"h": "关", "p": "guān"}, {"h": "进", "p": "jìn"}, {"h": "出", "p": "chū"}, {"h": "上", "p": "shàng"}, {"h": "下", "p": "xià"}, {"h": "里", "p": "lǐ"}, {"h": "外", "p": "wài"}, {"h": "左", "p": "zuǒ"}, {"h": "远", "p": "yuǎn"}, {"h": "后", "p": "hòu"}, {"h": "东", "p": "dōng"}, {"h": "西", "p": "xī"}, {"h": "南", "p": "nán"}, {"h": "北", "p": "běi"}, {"h": "中", "p": "zhōng"}, {"h": "家", "p": "jiā"}, {"h": "车", "p": "chē"}, {"h": "书", "p": "shū"}, {"h": "门", "p": "mén"}, {"h": "钱", "p": "qián"}, {"h": "字", "p": "zì"}, {"h": "词", "p": "cí"}, {"h": "句", "p": "jù"}, {"h": "玩", "p": "wán"}, {"h": "忙", "p": "máng"}, {"h": "笑", "p": "xiào"}, {"h": "哭", "p": "kū"}, {"h": "跑", "p": "pǎo"}, {"h": "站", "p": "zhàn"}, {"h": "放", "p": "fàng"}, {"h": "拿", "p": "ná"}, {"h": "卖", "p": "mài"}];
+const COMPOUND_POOL = [{"h": "你好", "p": "nǐhǎo"}, {"h": "谢谢", "p": "xièxie"}, {"h": "再见", "p": "zàijiàn"}, {"h": "老师", "p": "lǎoshī"}, {"h": "学生", "p": "xuésheng"}, {"h": "朋友", "p": "péngyou"}, {"h": "家人", "p": "jiārén"}, {"h": "妈妈", "p": "māma"}, {"h": "爸爸", "p": "bàba"}, {"h": "哥哥", "p": "gēge"}, {"h": "姐姐", "p": "jiějie"}, {"h": "弟弟", "p": "dìdi"}, {"h": "妹妹", "p": "mèimei"}, {"h": "同学", "p": "tóngxué"}, {"h": "医生", "p": "yīshēng"}, {"h": "学校", "p": "xuéxiào"}, {"h": "工作", "p": "gōngzuò"}, {"h": "公司", "p": "gōngsī"}, {"h": "电话", "p": "diànhuà"}, {"h": "电脑", "p": "diànnǎo"}, {"h": "手机", "p": "shǒujī"}, {"h": "时间", "p": "shíjiān"}, {"h": "今天", "p": "jīntiān"}, {"h": "明天", "p": "míngtiān"}, {"h": "昨天", "p": "zuótiān"}, {"h": "早上", "p": "zǎoshang"}, {"h": "晚上", "p": "wǎnshang"}, {"h": "中午", "p": "zhōngwǔ"}, {"h": "天气", "p": "tiānqì"}, {"h": "漂亮", "p": "piàoliang"}, {"h": "高兴", "p": "gāoxìng"}, {"h": "快乐", "p": "kuàilè"}, {"h": "认识", "p": "rènshi"}, {"h": "喜欢", "p": "xǐhuan"}, {"h": "知道", "p": "zhīdào"}, {"h": "觉得", "p": "juéde"}, {"h": "希望", "p": "xīwàng"}, {"h": "准备", "p": "zhǔnbèi"}, {"h": "开始", "p": "kāishǐ"}, {"h": "结束", "p": "jiéshù"}, {"h": "特别", "p": "tèbié"}, {"h": "已经", "p": "yǐjīng"}, {"h": "突然", "p": "tūrán"}, {"h": "一起", "p": "yìqǐ"}, {"h": "一定", "p": "yídìng"}, {"h": "可能", "p": "kěnéng"}, {"h": "应该", "p": "yīnggāi"}, {"h": "需要", "p": "xūyào"}, {"h": "帮助", "p": "bāngzhù"}, {"h": "努力", "p": "nǔlì"}, {"h": "加油", "p": "jiāyóu"}, {"h": "辛苦", "p": "xīnkǔ"}, {"h": "顺利", "p": "shùnlì"}, {"h": "舒服", "p": "shūfu"}, {"h": "安静", "p": "ānjìng"}, {"h": "热闹", "p": "rènao"}, {"h": "便宜", "p": "piányi"}, {"h": "麻烦", "p": "máfan"}, {"h": "危险", "p": "wēixiǎn"}, {"h": "重要", "p": "zhòngyào"}, {"h": "图书馆", "p": "túshūguǎn"}, {"h": "咖啡", "p": "kāfēi"}, {"h": "休息", "p": "xiūxi"}, {"h": "聊天", "p": "liáotiān"}, {"h": "周末", "p": "zhōumò"}];
+const SENTENCE_POOL = [{"h": "你叫什么名字", "p": "nǐ jiào shénme míngzi"}, {"h": "我今天很忙", "p": "wǒ jīntiān hěn máng"}, {"h": "你吃饭了吗", "p": "nǐ chī fàn le ma"}, {"h": "他在哪儿工作", "p": "tā zài nǎr gōngzuò"}, {"h": "天气真的很好", "p": "tiānqì zhēn de hěn hǎo"}, {"h": "我们明天见面", "p": "wǒmen míngtiān jiànmiàn"}, {"h": "这个多少钱", "p": "zhège duōshao qián"}, {"h": "你觉得怎么样", "p": "nǐ juéde zěnmeyàng"}, {"h": "我想喝杯咖啡", "p": "wǒ xiǎng hē bēi kāfēi"}, {"h": "他昨天没来", "p": "tā zuótiān méi lái"}, {"h": "你几点下班", "p": "nǐ jǐ diǎn xiàbān"}, {"h": "我们出去走走", "p": "wǒmen chūqù zǒuzǒu"}, {"h": "天快要黑了", "p": "tiān kuàiyào hēi le"}, {"h": "你先坐一下", "p": "nǐ xiān zuò yíxià"}, {"h": "洗手间在哪儿", "p": "xǐshǒujiān zài nǎr"}, {"h": "我给你打电话", "p": "wǒ gěi nǐ dǎ diànhuà"}, {"h": "别忘了带雨伞", "p": "bié wàngle dài yǔsǎn"}, {"h": "这件事很重要", "p": "zhè jiàn shì hěn zhòngyào"}, {"h": "时间过得真快", "p": "shíjiān guò de zhēn kuài"}, {"h": "你今天真漂亮", "p": "nǐ jīntiān zhēn piàoliang"}, {"h": "我们一起加油", "p": "wǒmen yìqǐ jiāyóu"}, {"h": "路上小心一点", "p": "lùshang xiǎoxīn yìdiǎn"}, {"h": "你先别着急", "p": "nǐ xiān bié zháojí"}, {"h": "这道题很难", "p": "zhè dào tí hěn nán"}, {"h": "谢谢你的帮助", "p": "xièxie nǐ de bāngzhù"}, {"h": "我们快到了", "p": "wǒmen kuài dào le"}, {"h": "你现在有空吗", "p": "nǐ xiànzài yǒu kòng ma"}, {"h": "他说得很对", "p": "tā shuō de hěn duì"}, {"h": "你别太客气了", "p": "nǐ bié tài kèqi le"}, {"h": "我马上就到", "p": "wǒ mǎshàng jiù dào"}, {"h": "你今天辛苦了", "p": "nǐ jīntiān xīnkǔ le"}, {"h": "天冷多穿衣服", "p": "tiān lěng duō chuān yīfu"}, {"h": "你猜猜是什么", "p": "nǐ cāicai shì shénme"}, {"h": "我们下次再聊", "p": "wǒmen xiàcì zài liáo"}, {"h": "你别想太多", "p": "nǐ bié xiǎng tài duō"}, {"h": "加油你可以的", "p": "jiāyóu nǐ kěyǐ de"}, {"h": "早点休息吧", "p": "zǎodiǎn xiūxi ba"}, {"h": "你决定了吗", "p": "nǐ juédìng le ma"}, {"h": "我相信你能行", "p": "wǒ xiāngxìn nǐ néng xíng"}, {"h": "慢慢来别着急", "p": "mànmàn lái bié zháojí"}];
+
+const NEED_SINGLE = 6;
+const NEED_COMPOUND = 3;
+const NEED_SENTENCE = 1;
+
+/* ============================== HÀNG ĐỢI KHÔNG TRÙNG LẶP ============================== */
+let queueSingle = [];
+let queueCompound = [];
+let queueSentence = [];
+let drawCount = 0;
+let studentName = "(không nhập tên)";
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function refillIfNeeded(queue, pool, need){
+  if(queue.length < need){
+    const fresh = shuffle(pool.map((_,i)=>i));
+    return queue.concat(fresh);
+  }
+  return queue;
+}
+
+function drawFrom(queueRef, pool, need){
+  let q = refillIfNeeded(queueRef.value, pool, need);
+  const picked = q.splice(0, need).map(i => pool[i]);
+  queueRef.value = q;
+  return picked;
+}
+
+/* ============================== TTS (Text-to-Speech) ============================== */
+let voicesReady = false;
+let zhVoice = null;
+
+function loadVoices(){
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  // Ưu tiên giọng chất lượng cao (Google) trước, sau đó giọng zh-CN bất kỳ, cuối cùng mọi giọng zh-*
+  zhVoice =
+    voices.find(v => v.lang === 'zh-CN' && /google/i.test(v.name)) ||
+    voices.find(v => v.lang === 'zh-CN' && /(普通话|Mandarin|Ting-?Ting|Yaoyao|Xiaoxiao)/i.test(v.name)) ||
+    voices.find(v => v.lang === 'zh-CN') ||
+    voices.find(v => v.lang && v.lang.startsWith('zh')) ||
+    null;
+  voicesReady = !!zhVoice;
+  document.getElementById('ttsWarning').classList.toggle('show', !voicesReady && voices.length > 0);
+}
+
+if('speechSynthesis' in window){
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+} else {
+  document.getElementById('ttsWarning')?.classList.add('show');
+}
+
+function speak(hanziText, btnEl){
+  if(!('speechSynthesis' in window)){
+    alert('Trình duyệt của bạn không hỗ trợ đọc giọng nói. Vui lòng dùng Chrome / Edge trên máy tính hoặc điện thoại.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(hanziText);
+  utter.lang = 'zh-CN';
+  if(zhVoice) utter.voice = zhVoice;
+  utter.rate = 0.62;
+  utter.pitch = 1;
+  if(btnEl){
+    btnEl.classList.add('speaking');
+    utter.onend = () => btnEl.classList.remove('speaking');
+    utter.onerror = () => btnEl.classList.remove('speaking');
+  }
+  window.speechSynthesis.speak(utter);
+}
+
+/* ============================== RÚT NGẪU NHIÊN ============================== */
+function drawCards(){
+  const refS = {value: queueSingle};
+  const refC = {value: queueCompound};
+  const refT = {value: queueSentence};
+
+  const singles   = drawFrom(refS, SINGLE_POOL, NEED_SINGLE);
+  const compounds = drawFrom(refC, COMPOUND_POOL, NEED_COMPOUND);
+  const sentences = drawFrom(refT, SENTENCE_POOL, NEED_SENTENCE);
+
+  queueSingle = refS.value;
+  queueCompound = refC.value;
+  queueSentence = refT.value;
+
+  renderGrid('singleGrid', singles, false);
+  renderGrid('compoundGrid', compounds, false);
+  renderGrid('sentenceGrid', sentences, true);
+
+  drawCount++;
+  document.getElementById('drawCount').textContent = drawCount;
+  document.getElementById('resultSection').classList.add('show');
+  document.getElementById('drawPanel').style.display = 'none';
+  document.getElementById('resultSection').scrollIntoView({behavior:'smooth', block:'start'});
+
+  syncToSheet({
+    hoTen: studentName,
+    soLanRut: drawCount,
+    tuDaRut: singles.map(w=>w.p).concat(compounds.map(w=>w.p)).concat(sentences.map(w=>w.p)).join(' | '),
+    thoiGian: new Date().toLocaleString('vi-VN'),
+  });
+}
+
+function renderGrid(elId, items, isSentence){
+  const el = document.getElementById(elId);
+  el.innerHTML = '';
+  items.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = isSentence ? 'sentence-card' : 'py-card';
+    const idxLabel = document.createElement('div');
+    idxLabel.className = 'py-index';
+    idxLabel.textContent = isSentence ? 'CÂU NGẮN' : String(idx+1).padStart(2,'0');
+    const pyText = document.createElement('div');
+    pyText.className = 'py-text';
+    pyText.className = 'py-text gy-pair';
+    const cnSpan = document.createElement('span'); cnSpan.className = 'cn'; cnSpan.textContent = item.h;
+    const pySpan = document.createElement('span'); pySpan.className = 'py'; pySpan.textContent = item.p;
+    pyText.appendChild(cnSpan); pyText.appendChild(pySpan);
+    const btn = document.createElement('button');
+    btn.className = isSentence ? 'speak-btn big' : 'speak-btn';
+    btn.setAttribute('aria-label','Nghe phát âm');
+    btn.textContent = '🔊';
+    btn.onclick = () => speak(item.h, btn);
+    if(!isSentence) card.appendChild(idxLabel);
+    card.appendChild(pyText);
+    card.appendChild(btn);
+    el.appendChild(card);
+  });
+}
+
+/* ============================== ĐỒNG BỘ GOOGLE SHEET ============================== */
+function syncToSheet(data){
+  const statusEl = document.getElementById('syncStatus');
+  if(!SHEET_WEBAPP_URL){
+    statusEl.style.display = 'none';
+    return;
+  }
+  fetch(SHEET_WEBAPP_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(data)
+  }).then(()=>{
+    statusEl.textContent = '✅ Đã ghi log lượt luyện tập.';
+  }).catch(()=>{
+    statusEl.textContent = '⚠️ Ghi log thất bại — không ảnh hưởng đến việc luyện tập.';
+  });
+}
+
+
+/* ============================== BẬT / TẮT PINYIN ============================== */
+(function(){
+  const btn = document.getElementById('pyBtn');
+  function setPy(on){
+    document.body.classList.toggle('nopy', !on);
+    btn.textContent = 'Pinyin: ' + (on ? 'Bật' : 'Tắt');
+    btn.classList.toggle('off', !on);
+    try{ localStorage.setItem('q1-py', on ? '1' : '0'); }catch(e){}
+  }
+  btn.onclick = () => setPy(document.body.classList.contains('nopy'));
+  let saved = null; try{ saved = localStorage.getItem('q1-py'); }catch(e){}
+  if(saved === '0') setPy(false);
+})();
+
+/* ============================== NÚT QUAY LẠI ==============================
+   Quay về trang trước. Nếu trang được mở trực tiếp / ở tab mới (không có trang trước)
+   thì chuyển về BACK_FALLBACK. Muốn nút luôn về 1 file cố định: điền vào BACK_URL. */
+const BACK_URL = "";
+const BACK_FALLBACK = "index.html";
+function goBack(){
+  if(BACK_URL){ location.href = BACK_URL; return; }
+  if(history.length > 1){ history.back(); return; }
+  if(BACK_FALLBACK){ location.href = BACK_FALLBACK; return; }
+  window.close();
+  setTimeout(() => document.getElementById('backNote').classList.add('show'), 300);
+}
+
+/* ============================== PINYIN TRÊN ĐẦU CHỮ HÁN (đoạn văn) + CỠ CHỮ TIẾNG VIỆT ==============================
+   - gyRubyPair(cnEl, pyEl): ghép dòng pinyin vào ngay trên từng chữ Hán của đoạn văn (ruby). Nếu không khớp được
+     (số âm tiết lệch…) thì giữ nguyên cách hiển thị cũ: chữ Hán một dòng, pinyin một dòng.
+   - gyWrapHz(): chữ Hán trong câu hỏi/đáp án giữ cỡ lớn, chữ tiếng Việt cỡ nhỏ hơn cho cân xứng. */
+const GY_TONE = {'ā':'a','á':'a','ǎ':'a','à':'a','ē':'e','é':'e','ě':'e','è':'e','ī':'i','í':'i','ǐ':'i','ì':'i','ō':'o','ó':'o','ǒ':'o','ò':'o','ū':'u','ú':'u','ǔ':'u','ù':'u','ǖ':'ü','ǘ':'ü','ǚ':'ü','ǜ':'ü'};
+const GY_FINALS = ['iang','iong','uang','ueng','ian','iao','uai','uan','üan','ang','eng','ing','ong','iu','ie','ia','ua','uo','ui','un','ue','üe','ün','ai','ei','ao','ou','an','en','in','a','o','e','i','u','ü'];
+const gyIsV = c => !!c && 'aeiouü'.includes(c);
+const gyIsL = c => !!c && /[a-zü]/.test(c);
+const gyIsHan = c => /[㐀-鿿]/.test(c);
+function gySyl(n, p){                      // độ dài 1 âm tiết pinyin bắt đầu tại p (n = chuỗi đã bỏ dấu, viết thường)
+  let ini = '';
+  if(n.startsWith('zh',p) || n.startsWith('ch',p) || n.startsWith('sh',p)) ini = n.substr(p,2);
+  else if('bpmfdtnlgkhjqxrzcsyw'.includes(n[p] || '#')) ini = n[p];
+  const j = p + ini.length;
+  if(!ini && n.startsWith('er',j) && !gyIsV(n[j+2])) return 2;
+  for(const f of GY_FINALS){
+    if(!n.startsWith(f,j)) continue;
+    let end = j + f.length;
+    if((f.endsWith('ng') || f.endsWith('n')) && gyIsV(n[end])){      // phụ âm cuối thuộc về âm tiết sau (kěnéng, bàngōng)
+      if(!GY_FINALS.includes(f.slice(0,-1))) continue;
+      end--;
+    }
+    return end - p;
+  }
+  return 0;
+}
+function gyNumLen(s){                       // số âm tiết khi đọc một số viết bằng chữ số (10 → shí, 185 → yìbǎi bāshíwǔ)
+  const v = parseInt(s,10); if(isNaN(v) || v > 99999 || s.length > 1 && s[0] === '0') return -1;
+  if(v < 10) return 1;
+  const d = String(v).split('').map(Number), L = d.length; let c = 0, zero = false;
+  d.forEach((x,i)=>{ const pos = L-1-i;
+    if(x === 0){ zero = true; return; }
+    if(zero && c > 0){ c++; } zero = false;
+    if(pos === 0) c++; else if(pos === 1 && x === 1 && L === 2) c++; else c += 2; });
+  return c;
+}
+function gyRubyPair(cnEl, pyEl){
+  if(!cnEl || !pyEl || cnEl.dataset.gyRb) return false;
+  cnEl.dataset.gyRb = '1';
+  const py = pyEl.textContent, n = Array.from(py.toLowerCase()).map(c => GY_TONE[c] || c).join('');
+  if(n.length !== py.length) return false;
+  let p = 0; const ops = []; let fail = false, last = null;
+  const skip = () => { while(p < n.length && !gyIsL(n[p]) && n[p] !== '_') p++; };
+  const take = () => { skip(); if(n[p] === '_') return null; const l = gySyl(n,p); if(!l) return null; const s = py.substr(p,l); p += l; return s; };
+  const walk = node => {
+    if(fail || node === pyEl) return;
+    if(node.nodeType === 1){
+      if(node.tagName === 'SELECT' || node.tagName === 'INPUT'){ skip(); if(n[p] !== '_'){ fail = true; return; } while(n[p] === '_') p++; last = null; return; }
+      if(node.tagName === 'RT' || node.tagName === 'RUBY') { fail = true; return; }
+      Array.from(node.childNodes).forEach(walk); return;
+    }
+    if(node.nodeType !== 3) return;
+    const t = node.nodeValue, parts = []; let i = 0;
+    while(i < t.length && !fail){
+      const c = t[i];
+      if(gyIsHan(c)){
+        if(c === '儿' && last && n[p] === 'r' && !gyIsV(n[p+1])){ last.base += c; last.rt += py[p]; p++; i++; continue; }
+        const s = take(); if(!s){ fail = true; break; }
+        last = { base:c, rt:s }; parts.push(last); i++;
+      } else if(/[0-9]/.test(c)){
+        let k = i; while(k < t.length && /[0-9]/.test(t[k])) k++;
+        const cnt = gyNumLen(t.slice(i,k)); if(cnt < 0){ fail = true; break; }
+        const ss = []; for(let q = 0; q < cnt; q++){ const s = take(); if(!s){ fail = true; break; } ss.push(s); }
+        if(fail) break;
+        last = null; parts.push({ base:t.slice(i,k), rt:ss.join('') }); i = k;
+      } else if(/[A-Za-z]/.test(c)){
+        let k = i; while(k < t.length && /[A-Za-z]/.test(t[k])) k++;
+        skip(); const w = t.slice(i,k).toLowerCase();
+        if(n.substr(p,w.length) !== w){ fail = true; break; }
+        p += w.length; last = null; parts.push(t.slice(i,k)); i = k;
+      } else if(c === '_'){
+        let k = i; while(k < t.length && t[k] === '_') k++;
+        skip(); if(n[p] !== '_'){ fail = true; break; } while(n[p] === '_') p++;
+        last = null; parts.push(t.slice(i,k)); i = k;
+      } else { last = null; parts.push(c); i++; }
+    }
+    ops.push([node, parts]);
+  };
+  walk(cnEl);
+  if(!fail){ skip(); if(p < n.length) fail = true; }
+  if(fail) return false;
+  ops.forEach(([node, parts])=>{
+    const frag = document.createDocumentFragment(); let buf = '';
+    const flush = () => { if(buf){ frag.appendChild(document.createTextNode(buf)); buf = ''; } };
+    parts.forEach(x => {
+      if(typeof x === 'string'){ buf += x; return; }
+      flush(); const r = document.createElement('ruby'); r.appendChild(document.createTextNode(x.base));
+      const rt = document.createElement('rt'); rt.textContent = x.rt; r.appendChild(rt); frag.appendChild(r);
+    });
+    flush(); node.parentNode.replaceChild(frag, node);
+  });
+  pyEl.remove(); cnEl.classList.add('gy-rb');
+  return true;
+}
+function gyRubyAll(){
+  document.querySelectorAll('.passage-line').forEach(line => {
+    const cn = line.querySelector(':scope > .cn'), py = line.querySelector(':scope > .py');
+    if(cn && py && gyRubyPair(cn, py)) line.classList.add('gy-inline');
+  });
+  document.querySelectorAll('.passage-box').forEach(box => {
+    const lines = box.querySelectorAll(':scope > .passage-line');
+    if(lines.length && Array.from(lines).every(l => l.classList.contains('gy-inline'))) box.classList.add('gy-flow');
+    const sp = box.querySelector(':scope > .sentence-pinyin');          // file ôn tập tổng hợp
+    if(sp && gyRubyPair(box, sp)) box.classList.add('gy-rb');
+  });
+  document.querySelectorAll('.cloze-box').forEach(box => {
+    gyRubyPair(box.querySelector(':scope > .cn-fixed'), box.querySelector(':scope > .cloze-py'));
+  });
+  document.querySelectorAll('.gy-pair').forEach(el => {
+    gyRubyPair(el.querySelector(':scope > .cn'), el.querySelector(':scope > .py'));
+  });
+}
+function gyWrapHz(){
+  document.querySelectorAll('.q .q-text, .opt').forEach(el => {
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [];
+    while(tw.nextNode()) nodes.push(tw.currentNode);
+    nodes.forEach(node => {
+      const par = node.parentNode;
+      if(!node.nodeValue.trim() || par.closest('.hz, .py-line, .py-mini, .q-num, .q-type-tag, ruby')) return;
+      const t = node.nodeValue;
+      const frag = document.createDocumentFragment();
+      const mk = s => { const sp = document.createElement('span'); sp.className = 'hz'; sp.textContent = s; return sp; };
+      if(!/[A-Za-zÀ-ỹ]{2}/.test(t)){ frag.appendChild(mk(t)); }
+      else {
+        t.split(/([㐀-鿿　-〿＀-￯“”‘’…—_]*[㐀-鿿][㐀-鿿　-〿＀-￯“”‘’…—_]*)/).forEach((seg,i) => {
+          if(!seg) return; frag.appendChild(i % 2 ? mk(seg) : document.createTextNode(seg));
+        });
+      }
+      par.replaceChild(frag, node);
+    });
+  });
+}
+function gyEnhance(){ try{ gyRubyAll(); gyWrapHz(); }catch(e){ console.error(e); } }
+gyEnhance();
+(function(){
+  let t = null;
+  new MutationObserver(() => { clearTimeout(t); t = setTimeout(gyEnhance, 60); }).observe(document.body, { childList:true, subtree:true });
+})();
+</script>
+<script id="gy-fit-js">
+(function(){
+  function hs(){return [].slice.call(document.querySelectorAll('h1')).filter(function(h){return !h.closest('header,.banner,.gy-banner')&&h.offsetParent!==null})}
+  function boc(h){
+    var s=h.querySelector(':scope>.gy-fit'); if(s) return s;
+    s=document.createElement('span'); s.className='gy-fit';
+    while(h.firstChild) s.appendChild(h.firstChild); h.appendChild(s); return s;
+  }
+  function gach(h,s){
+    var b=h.querySelector('br.gy-br'); if(b) return b;
+    var tw=document.createTreeWalker(s,NodeFilter.SHOW_TEXT,null), n;
+    while((n=tw.nextNode())){
+      if(n.parentNode.closest('rt')) continue;
+      var i=n.data.indexOf('：'); if(i<0) i=n.data.indexOf(':');
+      if(i>=0){ var sau=n.splitText(i+1); b=document.createElement('br'); b.className='gy-br'; b.style.display='none'; sau.parentNode.insertBefore(b,sau); return b; }
+    }
+    return null;
+  }
+  function fit(h){
+    var s=boc(h);
+    h.style.fontSize=''; s.style.maxWidth=''; s.style.whiteSpace='';
+    var W=h.clientWidth-parseFloat(getComputedStyle(h).paddingLeft)-parseFloat(getComputedStyle(h).paddingRight);
+    if(!W) return;
+    var br=gach(h,s); if(br) br.style.display='none';
+    var f0=parseFloat(getComputedStyle(h).fontSize), fMin=Math.max(18,f0*0.6);
+    s.style.whiteSpace='nowrap'; var w=s.scrollWidth; s.style.whiteSpace='';
+    if(w<=W+1) return;                                   /* vừa 1 dòng */
+    var f=Math.floor(f0*W/w*0.98);
+    if(f>=fMin){ h.style.fontSize=f+'px'; return; }       /* thu nhỏ cho vừa 1 dòng */
+    if(br){                                              /* 2 dòng: ngắt ngay sau dấu ： */
+      br.style.display=''; s.style.whiteSpace='nowrap'; w=s.scrollWidth;
+      f=Math.min(f0,Math.floor(f0*W/w*0.98));
+      if(f>=fMin){ h.style.fontSize=f+'px'; return; }
+      s.style.whiteSpace=''; br.style.display='none';
+    }
+    h.style.fontSize=Math.round(fMin)+'px';
+    /* 2 dòng trở lên: chia đều các dòng, không để 1–2 chữ rớt xuống */
+    var H=s.offsetHeight, lo=W/2, hi=W;
+    while(hi-lo>4){ var m=(lo+hi)/2; s.style.maxWidth=m+'px'; if(s.offsetHeight>H) lo=m; else hi=m; }
+    s.style.maxWidth=Math.ceil(hi)+2+'px';
+  }
+  function tenGon(){
+    document.querySelectorAll('.banner .b1,.gy-banner .b1').forEach(function(b){
+      b.style.fontSize=''; b.style.whiteSpace='';
+      if(window.innerWidth>600) return;
+      var f=parseFloat(getComputedStyle(b).fontSize);
+      while(b.scrollWidth>b.clientWidth+1&&f>12){ f-=0.5; b.style.setProperty('font-size',f+'px','important'); }
+      if(b.scrollWidth>b.clientWidth+1) b.style.whiteSpace='normal';
+    });
+  }
+  function chay(){ tenGon(); hs().forEach(fit); }
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(chay,150)});
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',chay); else chay();
+  window.addEventListener('load',chay);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(chay);
+  document.addEventListener('click',function(e){ if(e.target.closest('button')) setTimeout(chay,60); });
+})();
+</script>
+
+
+
+<style id="mt-nhan">html{min-height:100%}body{padding-bottom:0!important;display:block;min-height:100vh;position:relative}body::before{content:"";position:fixed;inset:0;z-index:-1;background:#e9f4f4 url(chung/nen.webp) center/cover no-repeat!important}
+.banner{background:rgba(255,255,255,.55)!important;border:2px solid rgba(185,138,46,.5)!important;border-radius:22px!important;box-shadow:0 6px 18px rgba(11,42,107,.12)!important}.banner img{border-radius:50%;clip-path:circle(47.2%)}.banner .b1,.lesson .b1{font-weight:800!important}.banner .b2,.lesson .b2{color:#c0392b!important}
+.mt-chan{all:initial;display:block;position:sticky;top:100vh;box-sizing:border-box;width:100%;margin-top:34px;padding:46px 20px 15px;background:linear-gradient(to bottom,rgba(52,84,108,0),rgba(52,84,108,.62) 48%,rgba(38,68,92,.84));color:#fff;font:14px/1.5 Arial,Helvetica,sans-serif;text-shadow:0 1px 3px rgba(16,42,66,.35)}.mt-chan div{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}.mt-chan span{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.mt-chan img{width:36px;height:36px}.mt-chan b{font-size:15px;border-left:1px solid rgba(255,255,255,.5);padding-left:12px;margin-left:-7px}.mt-chan a{color:#fff;text-decoration:none}.mt-chan a:hover{text-decoration:underline}
+.lesson a.btn{display:inline-block!important;line-height:1.4!important;padding:10px 18px!important;border-radius:999px!important}.mt-nha{position:fixed;right:12px;top:50%;z-index:50;width:50px;height:50px;box-sizing:border-box;border-radius:50%;border:2px solid #fff;background:#00709e;display:grid;place-items:center;box-shadow:0 4px 14px rgba(11,42,107,.35)}.mt-nha:hover{background:#0b2a6b}.mt-nha svg{width:27px;height:27px;fill:#fff}@media(max-width:620px){.mt-chan div{justify-content:center}.mt-chan span{justify-content:center}.mt-nha{top:auto;bottom:14px;width:44px;height:44px;opacity:.92}}@media print{.mt-chan,.mt-nha{display:none}}</style>
+<a class="mt-nha" href="index.html" title="Trang chủ Quyển 1" aria-label="Trang chủ Quyển 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.2l1.3 1.5L5 11.7V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1v-8.3l1.2 1 1.3-1.5z"/></svg></a>
+<footer class="mt-chan"><div><span><img src="chung/logo-trang.png" alt=""><b>Chinese with Mr.Thinh</b></span><span><a href="mailto:chinesewithmrthinh@gmail.com">chinesewithmrthinh@gmail.com</a><a href="https://www.facebook.com/MrThinhChinese" target="_blank" rel="noopener">Facebook</a><a href="https://zaloapp.com/qr/p/o3nm1wc9wymj" target="_blank" rel="noopener">Zalo</a><a href="tel:0374008538">0374 008 538</a></span></div></footer></body>
+</html>
