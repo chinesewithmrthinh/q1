@@ -395,7 +395,7 @@ window.q1the=()=>{fit();if(window.fitTitle0)fitTitle0()};
     const say = t => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = .8; const v = speechSynthesis.getVoices().find(x => /^zh([-_]CN|$)/i.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) { } };
     try { speechSynthesis.getVoices(); } catch (e) { }
     const e4 = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const mo = t => { $$('.trang').forEach(s => s.hidden = s.id !== t); scrollTo(0, 0); { const l = $('#nloa'), an = t === 'lt' || t === 'noi'; if (l) { l.hidden = an; if (an && l.classList.contains('on')) anMay(1); } } if (t === 'fc' && window.q1the) q1the(); if (t === 'ppt') vs(); };
+    const mo = t => { $$('.trang').forEach(s => s.hidden = s.id !== t); scrollTo(0, 0); { const v = $('#nve'); if (v) { v.title = t === 'bai' ? 'Quay về trang chủ' : 'Quay về bài học'; v.setAttribute('aria-label', v.title); } const l = $('#nloa'), an = t === 'lt' || t === 'noi'; if (l) { l.hidden = an; if (an && l.classList.contains('on')) anMay(1); } } if (t === 'fc' && window.q1the) q1the(); if (t === 'ppt') vs(); };
     /* chấm điểm: tính theo lần chọn đầu tiên */
     const cham = () => { const c = $$('#lt li[data-a],#lt li[data-xep],#lt select[data-a]'), l = c.filter(x => x.dataset.k), d = l.filter(x => x.dataset.k === '1'); if ($('#so')) { $('#so').textContent = 'Đã làm ' + l.length + '/' + c.length; $('#diemso').textContent = 'Điểm: ' + Math.round(d.length / Math.max(1, c.length) * 100) + '/100'; } };
     const ghi = (x, ok) => { if (!x.dataset.k) x.dataset.k = ok ? '1' : '0'; cham(); };
@@ -472,7 +472,7 @@ window.q1the=()=>{fit();if(window.fitTitle0)fitTitle0()};
     const phat = () => A.paused ? A.play().catch(() => { }) : A.pause();
     B.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b || !b.isConnected || b.closest('.thm,.lnn')) return; const d = b.dataset, li = b.closest('li');
-      if (d.say) say(d.say); else if (d.mo) mo(d.mo); else if ('chuappt' in d) bao2(D.xem ? 'Bài này chưa có slide. Thầy bấm Chèn file PPT để thêm.' : 'Bài này chưa có slide.');
+      if (d.say) say(d.say); else if (b.id === 'nve' && !$('#bai').hidden) { if (D.xem) parent.postMessage({ q1: 'chu' }, '*'); else location.href = 'index.html'; } else if (d.mo) mo(d.mo); else if ('chuappt' in d) bao2(D.xem ? 'Bài này chưa có slide. Thầy bấm Chèn file PPT để thêm.' : 'Bài này chưa có slide.');
       else if (b.id === 'bnv') { const h = B.classList.toggle('nonv'); if (h) dongViet(); b.textContent = h ? 'Hiện phần nét viết' : 'Ẩn phần nét viết'; }
       else if (b.id === 'bn') { const h = B.classList.toggle('nonghia'); b.textContent = h ? 'Hiện nghĩa' : 'Ẩn nghĩa'; }
       else if (b.id === 'str') { si--; vs(); } else if (b.id === 'ssp') { si++; vs(); } else if (d.ppt) { pi = +d.ppt; si = 0; vs(); } else if (b.id === 'sfull') { if (document.fullscreenElement) document.exitFullscreen(); else { const q = $('#khungs').requestFullscreen; if (q) q.call($('#khungs')).catch(() => { }); } }
