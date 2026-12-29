@@ -6,7 +6,7 @@ body{--pr:clamp(0px,calc(130px - (100vw - 988px*var(--co,1))),50px);padding-righ
 .mt-chan{width:auto!important;margin-right:calc(-1*var(--pr))!important}
 #cot,#coh,#may,#tbao{z-index:60;font-family:Arial,Helvetica,sans-serif;line-height:1.3}#coh button,#cot button,#may button{cursor:pointer}#cot [hidden],#coh[hidden],#may[hidden],#tbao[hidden]{display:none!important}
 #cot button:focus-visible,#cot a:focus-visible,#coh button:focus-visible,#may button:focus-visible,#may select:focus-visible{outline:3px solid #e8610f;outline-offset:2px}
-#coh output{font-size:16px;color:var(--ngoc)}#coh{z-index:61}#tbao{font-size:16px;bottom:74px}
+#cot>button,#cot>a{box-sizing:border-box}#coh output{font-size:16px;color:var(--ngoc)}#coh{z-index:61}#tbao{font-size:16px;bottom:74px}
 #may{position:fixed;right:76px;top:50%;transform:translateY(-50%);box-sizing:border-box;width:min(390px,calc(100vw - 90px));background:#fff;border-radius:16px;box-shadow:0 0 0 1px var(--ke),0 8px 24px rgba(0,0,0,.15);padding:14px 16px;color:#2f344d;font-size:16px}
 #may .mdau{display:flex;align-items:center;gap:8px;margin-bottom:10px}#may .mdau svg{width:20px;fill:#00709e;flex:none}#may .mdau b{flex:1;color:#0b2a6b;font-size:17px}#may .mdau button{border:0;background:none;font-size:26px;line-height:1;width:40px;height:40px;color:#565c76}
 #may select{font:inherit;font-weight:700;color:#0b2a6b;border:1.5px solid #a9cdd2;border-radius:10px;background:#fff;padding:7px 10px;width:100%;min-height:44px;margin-bottom:10px}
