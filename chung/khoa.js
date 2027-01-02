@@ -81,7 +81,7 @@ window.Q1K = (function () {
   /* Trang bài đã khoá */
   const nap = src => new Promise((d, h) => { const s = document.createElement('script'); s.src = src; s.onload = d; s.onerror = h; document.head.append(s); });
   async function giai(tep, kh) {
-    const r = await fetch(tep); if (!r.ok) throw Error('mang'); const b = new Uint8Array(await r.arrayBuffer());
+    const r = await fetch(tep, { cache: 'no-cache' }); if (!r.ok) throw Error('mang'); const b = new Uint8Array(await r.arrayBuffer());
     const k = await crypto.subtle.importKey('raw', Uint8Array.from(atob(kh), c => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
     let z; try { z = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12) }, k, b.subarray(12)); } catch (e) { throw Error('chia'); }
     if (window.DecompressionStream) return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
